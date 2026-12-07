@@ -1,5 +1,14 @@
 /* Focused additions to the existing navy, cyan and frosted-card system. */
-:root { --text-secondary: #a7b6cf; --text-muted: #9aaac5; }
+:root {
+  --text-secondary: #a7b6cf;
+  --text-muted: #9aaac5;
+  /* Match the unchanged background's rendered width. The laptop ends near 85%. */
+  --artwork-display-size: var(--logo-size);
+  --artwork-content-clearance: calc(var(--artwork-display-size) * 0.85);
+}
+@media (orientation: portrait) {
+  :root { --artwork-display-size: 100vw; }
+}
 a, button { -webkit-tap-highlight-color: transparent; }
 a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible {
   outline: 2px solid var(--cyan); outline-offset: 5px; border-radius: 3px;
@@ -10,7 +19,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex="-1"]:fo
 .skip-link:focus { transform: none; }
 .site-nav { gap: 16px; }
 .page-content > .inner-section.frosted-page,
-.page-content > .inner-section.crc-research { margin-top: 132px; }
+.page-content > .inner-section.crc-research { margin-top: var(--artwork-content-clearance); }
 .page-content .paper-wrap { margin: 24px auto 48px; width: calc(100% - 48px); max-width: 1120px; }
 .text-link { color: var(--cyan); text-decoration: underline; text-underline-offset: 4px; line-height: 1.6; }
 .text-link:hover { color: #fff; }
@@ -18,7 +27,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex="-1"]:fo
 .frosted-card > h2, .frosted-card-heading h2 { font-size: clamp(1.5rem,2.6vw,2.2rem); margin-bottom: 20px; }
 .frosted-card > p, .prose p, .approach-steps p, .experience-list p, .additional-grid p { color: #c1cce0; font-size: 1rem; line-height: 1.85; margin-bottom: 16px; }
 .page-content .frosted-page :is(.about-bio,.proj-body p) { font-size: 1rem; }
-.evolution-home { gap: 48px; padding-top: 160px; min-height: auto; }
+.evolution-home { gap: 48px; padding-top: var(--artwork-content-clearance); min-height: auto; }
 .evolution-home .hero-col-left { width: min(415px,34vw); }
 .evolution-home .hero-col-right { width: min(310px,26vw); opacity: 1; }
 .evolution-home .hero-card-actions, .evolution-home .hero-tagline { opacity: 1; }
@@ -67,7 +76,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex="-1"]:fo
 .edu-card .edu-badge { font-size: .875rem; }
 .edu-card .cert-status { display: inline-block; margin-top: 20px; font-size: .875rem; }
 .edu-card .paused { color: #d0ddf2; border: 1px solid #8293b1; background: #1a223a; }
-.research-context { position: relative; width: calc(100% - 48px); max-width: 1120px; margin: 132px auto 0; padding: 24px 32px; background: var(--card-surface); border: 1px solid var(--card-border); border-radius: 20px; color: #c1cce0; line-height: 1.8; }
+.research-context { position: relative; width: calc(100% - 48px); max-width: 1120px; margin: var(--artwork-content-clearance) auto 0; padding: 24px 32px; background: var(--card-surface); border: 1px solid var(--card-border); border-radius: 20px; color: #c1cce0; line-height: 1.8; }
 .research-context strong { color: var(--cyan); }
 .research-index { list-style: none; }
 .research-index li { padding: 18px 0; border-top: 1px solid var(--card-border); }
@@ -89,7 +98,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex="-1"]:fo
 .ct-agent-desc, .fm-agent-desc, .fm-agent-rule { font-size: 1rem; line-height: 1.85; }
 .ct-cta-sub, .fm-cta-sub { color: #c1cce0; }
 @media (max-width:1100px) {
-  .evolution-home { padding-top: 132px; }
   .evolution-home .hero-col-left, .evolution-home .hero-col-right { width: 100%; }
   .evolution-home .hero-col-right { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .pillar-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -100,11 +108,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex="-1"]:fo
   .additional-grid article + article { border-top: 1px solid var(--card-border); padding-top: 24px; }
 }
 @media (max-width:640px) {
-  .page-content > .inner-section.frosted-page, .page-content > .inner-section.crc-research { margin-top: 120px; }
-  .evolution-home { padding: 120px 12px 40px; }
+  .evolution-home { padding: var(--artwork-content-clearance) 12px 40px; }
   .evolution-home .hero-col-right, .pillar-grid, .approach-steps { grid-template-columns: 1fr; }
   .evolution-home .hero-card, .evolution-home .glass-card { padding: 24px 20px; }
-  .research-context { margin-top: 120px; width: calc(100% - 24px); padding: 24px 20px; }
+  .research-context { width: calc(100% - 24px); padding: 24px 20px; }
   .ct-hero, .fm-hero { min-height: 380px; height: 65svh; }
   .ct-hero-title, .fm-hero-title { font-size: clamp(2rem,10vw,4rem); letter-spacing: .02em; overflow-wrap: anywhere; }
   .ct-hero-content, .fm-hero-content { width: 100%; padding: 0 20px; }

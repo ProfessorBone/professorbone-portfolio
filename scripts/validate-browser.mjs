@@ -7,7 +7,8 @@ import { SEO_ROUTES, BASE_URL } from '../src/seoData.js'
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const base = process.env.PREVIEW_URL || 'http://127.0.0.1:4173'
-const out = resolve('review.local')
+const outputArgument = process.argv.find(argument => argument.startsWith('--output='))
+const out = resolve(outputArgument ? outputArgument.slice('--output='.length) : 'review.local')
 await mkdir(out, { recursive: true })
 const browser = await chromium.launch({ headless: true })
 const report = { date: new Date().toISOString(), base, browser: browser.version(), routes: [], interactions: [], accessibility: [], errors: [], screenshots: [] }
@@ -48,6 +49,14 @@ try {
         main: document.querySelectorAll('main').length,
         descriptions: [...document.head.querySelectorAll('meta[name="description"]')].map(n => n.content),
         canonical: [...document.head.querySelectorAll('link[rel="canonical"]')].map(n => n.href),
+        artworkLayout: (() => {
+          const artwork = document.querySelector('.pb-logo-bg')
+          const firstCard = document.querySelector('.hero-card-id, .research-context, main > .frosted-header, main > .crc-header, main > article.frosted-card')
+          if (!artwork || !firstCard) return null
+          const size = parseFloat(getComputedStyle(artwork).backgroundSize)
+          const laptopBottom = artwork.getBoundingClientRect().top + size * (1068 / 1254)
+          return { artworkSize: size, laptopBottom, cardTop: firstCard.getBoundingClientRect().top }
+        })(),
         overflow: document.documentElement.scrollWidth > innerWidth + 1,
         overflowElements: [...document.querySelectorAll('body *')].filter(n => n.getBoundingClientRect().right > innerWidth + 1).slice(0,8).map(n => ({tag:n.tagName,cls:n.className,text:n.textContent.slice(0,80),right:n.getBoundingClientRect().right})),
         brokenImages: [...document.images].filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src),
@@ -56,6 +65,9 @@ try {
         title: document.title,
         body: document.body.innerText,
       }))
+      if (facts.artworkLayout) {
+        assert.ok(Math.abs(facts.artworkLayout.cardTop - facts.artworkLayout.laptopBottom) <= Math.max(12, facts.artworkLayout.artworkSize * 0.025), `${key} first card should begin near the laptop bottom: ${JSON.stringify(facts.artworkLayout)}`)
+      }
       assert.equal(facts.headings.length, 1, `${key} h1 count`)
       assert.equal(facts.main, 1, `${key} main count`)
       assert.equal(facts.title, meta.title, `${key} title`)
@@ -69,7 +81,7 @@ try {
         assert.ok(link.text?.trim(), `${key} unnamed link: ${link.href}`)
         links.set(link.href, link)
       }
-      report.routes.push({ route: meta.canonical, width, title: facts.title, h1: facts.headings[0], main: facts.main, overflow: facts.overflow, images: 'loaded', metadata: 'matched' })
+      report.routes.push({ route: meta.canonical, width, title: facts.title, h1: facts.headings[0], main: facts.main, overflow: facts.overflow, images: 'loaded', metadata: 'matched', artworkLayout: facts.artworkLayout })
       if (!key.startsWith('research/') || (key === 'research/agent-state' && width !== 820)) {
         const name = `${key.replaceAll('/', '-')}-${width}.png`
         await page.screenshot({ path: resolve(out, name) })
