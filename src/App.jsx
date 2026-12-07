@@ -2,95 +2,86 @@ import { useState, useEffect } from "react";
 import "./index.css";
 import "./App.css";
 import "./frosted-pages.css";
-import Nav        from "./components/Nav";
-import Hero       from "./components/Hero";
-import About      from "./components/About";
-import Projects   from "./components/Projects";
-import Research   from "./components/Research";
-import Education  from "./components/Education";
-import Contact    from "./components/Contact";
-import Continuum  from "./components/Continuum";
+import Nav from "./components/Nav";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Projects from "./components/Projects";
+import Research from "./components/Research";
+import Education from "./components/Education";
+import Contact from "./components/Contact";
+import Continuum from "./components/Continuum";
 import FreightMind from "./components/FreightMind";
-import Footer     from "./components/Footer";
+import Footer from "./components/Footer";
+import { pageFromPath } from "./navigation";
 
-const VALID_PAGES = ["home","about","projects","research","education","contact","continuum","freightmind"];
-const VALID_PAPERS = ["agent-state","orchestrator","cognitive","epistemic","ggib-1","ggib-2","ggib-3","ggib-4","ggib-5","ggib-6"];
-
-function pageFromPath() {
-  const path = window.location.pathname.replace(/^\//, "").replace(/\/$/, "");
-  if (VALID_PAGES.includes(path)) return path;
-  // Support /research/[paper-id] sub-routes
-  if (path.startsWith("research/")) {
-    const paperId = path.slice("research/".length);
-    if (VALID_PAPERS.includes(paperId)) return path;
-  }
-  return "home";
+function readLocation(focus = false) {
+  return { page: pageFromPath(), hash: window.location.hash, focus };
 }
 
 export default function App() {
-  const [page, setPage] = useState(pageFromPath);
+  const [location, setLocation] = useState(() => readLocation());
+  const { page } = location;
 
-  function navigate(p) {
-    const url = p === "home" ? "/" : `/${p}`;
-    window.history.pushState({ page: p }, "", url);
-    setPage(p);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  function navigate(destination) {
+    const path = destination === "home" ? "/" : destination.startsWith("/") || destination.startsWith("#") ? destination : `/${destination}`;
+    window.history.pushState(null, "", path);
+    setLocation(readLocation(true));
   }
 
   useEffect(() => {
-    function onPopState(e) {
-      const p = e.state?.page ?? pageFromPath();
-      setPage(p);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-    window.addEventListener("popstate", onPopState);
-    window.history.replaceState({ page }, "", window.location.pathname);
-    return () => window.removeEventListener("popstate", onPopState);
+    const sync = () => setLocation(readLocation(true));
+    window.addEventListener("popstate", sync);
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("hashchange", sync);
+    };
   }, []);
 
-  // Immersive project pages share the site-wide header and footer.
-  if (page === "continuum") {
-    return (
-      <>
-        <div className="bg-layer"><div className="orb orb-1" /><div className="orb orb-2" /><div className="orb orb-3" /></div>
-        <Nav page="projects" setPage={navigate} />
-        <Continuum setPage={navigate} />
-        <Footer setPage={navigate} />
-      </>
-    );
-  }
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      let target = null;
+      if (location.hash) {
+        try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); }
+        catch { /* An invalid fragment must not break the page. */ }
+      }
+      if (target) {
+        target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ behavior: "instant", block: "start" });
+      } else if (location.focus) {
+        const heading = document.querySelector("#main-content h1");
+        heading?.setAttribute("tabindex", "-1");
+        heading?.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location]);
 
-  if (page === "freightmind") {
-    return (
-      <>
-        <div className="bg-layer"><div className="orb orb-1" /><div className="orb orb-2" /><div className="orb orb-3" /></div>
-        <Nav page="projects" setPage={navigate} />
-        <FreightMind setPage={navigate} />
-        <Footer setPage={navigate} />
-      </>
-    );
-  }
-
-  // For /research/[paper-id], extract the sub-path and pass as initialPaper
   const isResearchSub = page.startsWith("research/");
   const basePage = isResearchSub ? "research" : page;
-  const initialPaper = isResearchSub ? page.split("/")[1] : null;
-
+  const immersive = page === "continuum" || page === "freightmind";
   const pages = {
-    home:      <Hero setPage={navigate} />,
-    about:     <About />,
-    projects:  <Projects setPage={navigate} />,
-    research:  <Research initialPaper={initialPaper} setPage={navigate} />,
+    home: <Hero setPage={navigate} />,
+    about: <About setPage={navigate} />,
+    projects: <Projects setPage={navigate} />,
+    research: <Research initialPaper={isResearchSub ? page.split("/")[1] : null} setPage={navigate} />,
     education: <Education />,
-    contact:   <Contact />,
+    contact: <Contact />,
+    continuum: <Continuum setPage={navigate} />,
+    freightmind: <FreightMind setPage={navigate} />,
   };
 
   return (
     <>
-      <div className={`pb-logo-bg ${["home", "about", "projects", "education", "research", "contact"].includes(page) ? "" : "pb-logo-bg-right"}`} />
-      <Nav page={basePage} setPage={navigate} />
-      <div className="page-content">
-        {pages[basePage] || <Hero setPage={navigate} />}
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      {immersive
+        ? <div className="bg-layer" aria-hidden="true"><div className="orb orb-1" /><div className="orb orb-2" /><div className="orb orb-3" /></div>
+        : <div className="pb-logo-bg" aria-hidden="true" />}
+      <Nav key={page} page={immersive ? "projects" : basePage} setPage={navigate} />
+      <div id="main-content" tabIndex={-1} className={immersive ? "project-content" : "page-content"}>
+        {pages[basePage] || pages.home}
       </div>
       <Footer setPage={navigate} />
     </>

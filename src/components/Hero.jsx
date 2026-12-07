@@ -1,79 +1,55 @@
 import Seo from "./Seo";
+import SiteLink from "./SiteLink";
 import { SEO_ROUTES } from "../seoData";
 
-const STACK = [
-  "OpenClaw", "Ollama", "TypeScript", "Python", "MLX",
-  "Multi-Agent Systems", "GraphHopper", "Tailscale", "Harness Engineering", "Full Stack Development",
+const PILLARS = [
+  { title: "Applied AI & workflow engineering", text: "Stakeholder needs, AI-assisted development and practical workflows. Work includes nafisahdowns.com, AEGIS and business discovery.", to: "projects#nafisah-downs", link: "Explore applied work" },
+  { title: "Logistics & operational leadership", text: "UPS automated sorting, outbound supervision, employee training and commercial transportation with Walmart Private Fleet.", to: "projects#ups", link: "Read the UPS case study" },
+  { title: "Agentic systems & governance", text: "Independent work on orchestration, authorization, observability and controlled execution through Continuum, AEGIS and CRC.", to: "research", link: "Explore the research" },
+  { title: "Education & human competency", text: "Mathematics instruction and workforce training inform my developing interests in AI tutoring and role-specific human-agent competency.", to: "about#learning", link: "Explore education and development" },
 ];
 
 export default function Hero({ setPage }) {
-  function go(p, e) {
-    e.preventDefault();
-    setPage(p);
-  }
-
   return (
-    <div className="hero-wrap">
+    <main className="hero-wrap evolution-home" aria-labelledby="home-heading">
       <Seo {...SEO_ROUTES.home} />
-      {/* The name is already in the background logo; keep an h1 for screen readers and SEO */}
-      <h1 className="sr-only">Professor Bone</h1>
-
       <div className="hero-grid">
-        {/* ── LEFT: identity card + action card ── */}
         <div className="hero-col hero-col-left">
           <div className="hero-card hero-card-id">
-            <div className="hero-badge" style={{opacity:1,animation:"slideDown 0.7s ease 0.1s both"}}>
-              <div className="pulse-dot" />
-              AI Systems &amp; Research
-            </div>
-
-            <div className="hero-realname" style={{animation:"slideUp 0.8s ease 0.25s both"}}>
-              Clarence Downs
-            </div>
-
-            <p className="hero-tagline" style={{animation:"slideUp 0.8s ease 0.4s both"}}>
-              <strong>AI Systems Architect · Logistics Technologist · Educator.</strong><br />
-              From real-world logistics to agentic AI systems, I design{" "}
-              <span className="hl">intelligent infrastructure built to operate under pressure.</span><br />
-              Founder of <strong>Professor Bone Lab</strong>.
-            </p>
+            <div className="hero-badge">A personal professional portfolio</div>
+            <h1 id="home-heading" className="hero-realname">Clarence “Faheem” Downs</h1>
+            <p className="hero-tagline"><strong>Applied AI · Human-Agent Orchestration · Logistics · Education</strong></p>
+            <p className="hero-intro">My work brings together operational leadership, information technology, education and agentic systems development, with people at the center of technology adoption.</p>
           </div>
-
-          <div className="hero-card hero-card-actions hero-actions" style={{animation:"slideUp 0.8s ease 0.6s both"}}>
-            <a className="btn-primary" href="/projects" onClick={(e) => go("projects", e)}>View My Work</a>
-            <a className="btn-glass"   href="/research" onClick={(e) => go("research", e)}>Read My Papers</a>
+          <div className="hero-card hero-card-actions hero-actions">
+            <SiteLink className="btn-primary" to="projects" setPage={setPage}>Explore the Portfolio</SiteLink>
+            <SiteLink className="btn-glass" to="about" setPage={setPage}>My Background</SiteLink>
           </div>
         </div>
-
-        {/* ── RIGHT: three floating cards ── */}
-        <div className="hero-col hero-col-right" style={{animation:"slideLeft 0.9s ease 0.7s both"}}>
+        <div className="hero-col hero-col-right">
           <div className="glass-card">
-            <div className="card-label">Background</div>
-            <div className="card-title">Operations &amp; AI Engineering</div>
-            <div className="card-desc">UPS Mgmt (2017) · LaM Logistics LLC (2022)<br />Walmart Private Fleet (2025)</div>
+            <div className="card-label">Professor Bone Lab</div>
+            <h2 className="card-title">Independent research</h2>
+            <p className="card-desc">CRC investigates when agent reasoning may become an authorized action.</p>
+            <SiteLink className="text-link" to="research" setPage={setPage}>Read the research</SiteLink>
           </div>
           <div className="glass-card">
-            <div className="card-label">Active Projects</div>
-            <div className="card-title">Newark AI</div>
-            <div className="card-desc">In development<br />AEGIS · Paused</div>
-          </div>
-          <div className="glass-card">
-            <div className="card-label">Education</div>
-            <div className="card-title">JHU · Daytona State · Anthropic</div>
-            <div className="card-desc">Agentic AI Certificate · B.S. Info Tech<br />Claude Certified Architect</div>
+            <div className="card-label">Professional direction</div>
+            <h2 className="card-title">People, operations & AI</h2>
+            <p className="card-desc">Developing interests in AI tutoring, applied consulting and logistics AI.</p>
+            <SiteLink className="text-link" to="about#approach" setPage={setPage}>My developing approach</SiteLink>
           </div>
         </div>
       </div>
-
-      {/* ── Tools and practices bubbles ── */}
-      <div className="hero-stack" style={{animation:"slideUp 0.8s ease 0.9s both"}}>
-        <div className="hero-stack-label">Tools &amp; Practices</div>
-        <div className="hero-chips hero-bubbles">
-          {STACK.map(c => (
-            <span key={c} className="chip">{c}</span>
-          ))}
+      <section className="home-pillars" aria-labelledby="pillars-heading">
+        <h2 id="pillars-heading">Experience that connects.</h2>
+        <div className="pillar-grid">
+          {PILLARS.map((pillar) => <article className="glass-card pillar-card" key={pillar.title}>
+            <h3>{pillar.title}</h3><p>{pillar.text}</p>
+            <SiteLink className="text-link" to={pillar.to} setPage={setPage}>{pillar.link}</SiteLink>
+          </article>)}
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

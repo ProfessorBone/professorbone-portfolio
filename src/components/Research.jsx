@@ -1,4 +1,6 @@
 import Seo from "./Seo";
+import HistoricalPaper from "./HistoricalPaper";
+import { papers, ggibParts } from "../data/research";
 import { SEO_ROUTES } from "../seoData";
 import AgentStateFramework from "./papers/AgentStateFramework";
 import OrchestratorEpistemicCapture from "./papers/OrchestratorEpistemicCapture";
@@ -49,7 +51,8 @@ export default function Research({ initialPaper = null, setPage }) {
     return (
       <>
         {paperSeo && <Seo {...paperSeo} />}
-        <PaperComponent onBack={() => setPage?.("research")} />
+        <aside className="research-context" aria-label="Historical research context"><strong>Independent research archive</strong><p>Professor Bone Lab is an independent research identity. Historical program references in these preserved papers do not imply Johns Hopkins University sponsorship, endorsement or supervision. Scientific content and downloadable originals remain unchanged.</p></aside>
+        <HistoricalPaper><PaperComponent onBack={() => setPage?.("research#earlier-work")} /></HistoricalPaper>
       </>
     );
   }
@@ -80,6 +83,7 @@ export default function Research({ initialPaper = null, setPage }) {
         <a href="#crc-companions">The companion work <span aria-hidden="true">↗</span></a>
         <a href="#crc-corpus">The corpus <span aria-hidden="true">↗</span></a>
         <a href="#crc-open-questions">Open questions <span aria-hidden="true">↗</span></a>
+        <a href="#earlier-work">Earlier papers & downloads</a>
       </nav>
         </div>
       </header>
@@ -122,7 +126,7 @@ export default function Research({ initialPaper = null, setPage }) {
             remains a separate responsibility.
           </p>
         </aside>
-        <a className="crc-text-link" href="/projects" onClick={(event) => go("projects", event)}>How AEGIS informed the research <span aria-hidden="true">→</span></a>
+        <a className="crc-text-link" href="/projects#aegis" onClick={(event) => go("projects#aegis", event)}>How AEGIS informed the research <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
@@ -213,6 +217,14 @@ export default function Research({ initialPaper = null, setPage }) {
         <p>Interested in the architecture or the corpus methodology?</p>
         <a className="crc-text-link" href="/contact" onClick={(event) => go("contact", event)}>Let’s talk about the research <span aria-hidden="true">→</span></a>
       </div>
+        </div>
+      </section>
+      <section className="crc-panel crc-section" id="earlier-work" aria-labelledby="earlier-heading">
+        <div className="crc-section-heading"><div className="crc-section-label">Research archive</div><h2 id="earlier-heading">Earlier work & original documents</h2></div>
+        <div className="crc-section-body"><p>Professor Bone Lab is my independent research identity. Earlier papers are preserved in their historical form. Program references in the originals do not imply Johns Hopkins University sponsorship, endorsement or supervision of this work.</p>
+          <ul className="research-index">{papers.map((paper) => <li key={paper.id}><h3><a href={`/research/${paper.id}`} onClick={(event) => go(`research/${paper.id}`, event)}>{paper.title}</a></h3><p>{paper.meta}</p><a href={`/papers/${paper.file}`} target="_blank" rel="noopener noreferrer">Read the original {paper.title} PDF</a></li>)}</ul>
+          <h3 className="archive-heading">GGIB-M specification · Six-part historical series</h3>
+          <ul className="research-index">{ggibParts.map((part, i) => <li key={part.file}><h4><a href={`/research/ggib-${i + 1}`} onClick={(event) => go(`research/ggib-${i + 1}`, event)}>{part.part}: {part.title}</a></h4><a href={`/papers/${part.file}`} target="_blank" rel="noopener noreferrer">Read the original GGIB-M {part.part} PDF</a></li>)}</ul>
         </div>
       </section>
     </main>

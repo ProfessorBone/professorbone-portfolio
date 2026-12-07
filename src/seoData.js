@@ -9,7 +9,7 @@ const PERSON_SCHEMA = {
   '@id': `${BASE_URL}/#person`,
   name: 'Clarence Downs',
   alternateName: 'Professor Bone',
-  jobTitle: 'AI Systems Architect',
+  description: 'Applied AI development, operational leadership, education and independent research.',
   url: BASE_URL,
   image: `${BASE_URL}/professor-bone-logo.jpg`,
   sameAs: [
@@ -20,9 +20,9 @@ const PERSON_SCHEMA = {
 
 export const SEO_ROUTES = {
   home: {
-    title: 'Professor Bone — AI Systems Architect & Logistics Technologist',
+    title: 'Professor Bone — Applied AI, Logistics & Education',
     description:
-      'Clarence Downs designs agentic AI systems grounded in real logistics and field operations experience. Governed multi-agent infrastructure, research, and education from Professor Bone Lab.',
+      'Clarence “Faheem” Downs connects applied AI, human-agent orchestration, logistics leadership and education. A personal portfolio of experience, projects and independent research.',
     canonical: '/',
     structuredData: {
       '@context': 'https://schema.org',
@@ -42,7 +42,7 @@ export const SEO_ROUTES = {
   about: {
     title: 'About Clarence Downs — Professor Bone',
     description:
-      'From UPS management to agentic AI engineering: the professional path of Clarence Downs, aka Professor Bone. AI Systems Architect, JHU Agentic AI Certificate, Anthropic Claude Certified Architect.',
+      'Explore Clarence Downs’s background in UPS automation supervision, IT infrastructure, mathematics instruction, commercial transportation, applied AI and independent research.',
     canonical: '/about',
     structuredData: {
       '@context': 'https://schema.org',
@@ -54,9 +54,9 @@ export const SEO_ROUTES = {
   },
 
   projects: {
-    title: 'Projects — Newark AI and AEGIS | Professor Bone',
+    title: 'Portfolio — Applied AI, Operations & Research | Professor Bone',
     description:
-      'Newark AI, an independent civic institution for AI literacy in Newark, and AEGIS, a governed multi-agent architecture for clinical practice. Current work by Clarence Downs.',
+      'Selected work by Clarence Downs: nafisahdowns.com, UPS automation leadership, AEGIS, Continuum, CRC research and the independent Newark AI initiative.',
     canonical: '/projects',
   },
 
@@ -77,14 +77,14 @@ export const SEO_ROUTES = {
   education: {
     title: 'Education & Credentials — Clarence Downs | Professor Bone',
     description:
-      'B.S. Information Technology, JHU Agentic AI Certificate, Anthropic Claude Certified Architect. A non-traditional path built on real systems and serious study.',
+      'Completed Associate in Science in Networking Systems Technology; B.S. Information Technology Paused. Completed Agentic AI Certificate Program and continued professional study.',
     canonical: '/education',
   },
 
   contact: {
-    title: "Let's Talk — Collaborative Research & Discussion | Professor Bone",
+    title: "Let’s Talk — Applied AI, Education & Research | Professor Bone",
     description:
-      'Contact Clarence Downs for collaborative research, thoughtful discussion, and serious inquiries about AI systems and governance.',
+      'Discuss applied AI, tutoring, workflow engineering, logistics and supply chain AI, technology adoption, human-agent orchestration and independent research with Clarence Downs.',
     canonical: '/contact',
     structuredData: {
       '@context': 'https://schema.org',
@@ -97,14 +97,14 @@ export const SEO_ROUTES = {
   continuum: {
     title: 'CONTINUUM — Governed Multi-Agent AI Control System | Professor Bone',
     description:
-      'CONTINUUM is a governed 8-agent AI control system built by Clarence Downs. 46 architectural decisions, 23 failure injection tests, 100 knowledge graph entries, zero cloud dependencies.',
+      'Continuum is independent technical work by Clarence Downs exploring multi-agent orchestration, persistent knowledge, observability, authorization and controlled execution.',
     canonical: '/continuum',
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
       name: 'CONTINUUM',
       description:
-        'A governed multi-agent AI control system with 8 specialized agents, 46 architectural decision records, and zero cloud dependencies.',
+        'A developing multi-agent architecture exploring persistent knowledge, authorization, observability and governed execution.',
       author: PERSON_REF,
       url: `${BASE_URL}/continuum`,
       applicationCategory: 'Artificial Intelligence',
@@ -114,14 +114,14 @@ export const SEO_ROUTES = {
   freightmind: {
     title: 'FREIGHTMIND — Multi-Agent Field Operations System | Professor Bone',
     description:
-      'FREIGHTMIND pairs two specialized agents for real-time logistics operations. Jack Crawford commands; Will Graham executes. Built from years of field experience in freight management.',
+      'FreightMind explores agent coordination for logistics field support, informed by commercial transportation experience. A developing technical project with human review requirements.',
     canonical: '/freightmind',
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
       name: 'FREIGHTMIND',
       description:
-        'A two-agent logistics field operations system built for real-world trucking and freight management.',
+        'A developing logistics field-operations architecture exploring agent coordination and human review.',
       author: PERSON_REF,
       url: `${BASE_URL}/freightmind`,
       applicationCategory: 'Artificial Intelligence',
@@ -133,9 +133,9 @@ export const SEO_ROUTES = {
   // Keys use slash notation matching the URL sub-path.
 
   'research/agent-state': {
-    title: 'Agent State Framework — Professor Bone Lab · JHU',
+    title: 'Agent State Framework — Professor Bone Lab · Independent Research',
     description:
-      'Defines a formal state model for autonomous AI agents: belief states, goal hierarchies, action affordances, and operational mode transitions in governed multi-agent systems.',
+      'A preserved independent working paper discussing a state model for autonomous AI agents: belief states, goal hierarchies, action affordances, and operational mode transitions in governed multi-agent systems.',
     canonical: '/research/agent-state',
     structuredData: {
       '@context': 'https://schema.org',
@@ -148,7 +148,7 @@ export const SEO_ROUTES = {
   },
 
   'research/orchestrator': {
-    title: 'Orchestrator Epistemic Capture — Professor Bone Lab · JHU',
+    title: 'Orchestrator Epistemic Capture — Professor Bone Lab · Independent Research',
     description:
       'Examines the failure mode where an orchestrating agent\'s belief state becomes the primary constraint on downstream behavior, introducing systematic bias into multi-agent pipelines.',
     canonical: '/research/orchestrator',
@@ -163,9 +163,9 @@ export const SEO_ROUTES = {
   },
 
   'research/cognitive': {
-    title: 'Cognitive Horizon — Professor Bone Lab · JHU',
+    title: 'Cognitive Horizon — Professor Bone Lab · Independent Research',
     description:
-      'A formal framework for the temporal and contextual limits of AI agent reasoning: where knowledge degrades, where attention saturates, and how systems should behave at the edge of their cognitive horizon.',
+      'A preserved independent working paper on the temporal and contextual limits of AI agent reasoning: where knowledge degrades, where attention saturates, and how systems should behave at the edge of their cognitive horizon.',
     canonical: '/research/cognitive',
     structuredData: {
       '@context': 'https://schema.org',
@@ -178,7 +178,7 @@ export const SEO_ROUTES = {
   },
 
   'research/epistemic': {
-    title: 'Epistemic Governance: Deep Research — Professor Bone Lab · JHU',
+    title: 'Epistemic Governance: Deep Research — Professor Bone Lab · Independent Research',
     description:
       'How epistemic governance principles embed into multi-agent AI architectures: maintaining accurate, bounded, and auditable belief states under uncertainty.',
     canonical: '/research/epistemic',

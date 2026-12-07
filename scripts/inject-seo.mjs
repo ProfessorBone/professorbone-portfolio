@@ -9,7 +9,7 @@
  * is served directly at its URL path — social scrapers and non-JS bots get
  * correct metadata on every deep link without SSR or framework migration.
  *
- * Usage: node scripts/inject-seo.mjs  (called automatically via postbuild)
+ * Usage: node scripts/inject-seo.mjs  (called by npm run build)
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'fs'
 import { join } from 'path'
@@ -25,6 +25,7 @@ function esc(str) {
 }
 
 const template = readFileSync('dist/index.html', 'utf-8')
+  .replace(/\s*<script id="route-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
 let count = 0
 
 for (const [, meta] of Object.entries(SEO_ROUTES)) {
@@ -45,7 +46,13 @@ for (const [, meta] of Object.entries(SEO_ROUTES)) {
   html = html.replace(/(<meta name="twitter:description" content=")[^"]*(")/,  `$1${d}$2`)
   html = html.replace(/(<meta name="twitter:image" content=")[^"]*(")/,        `$1${image}$2`)
 
-  const dir = canonical === '/' ? 'dist' : `dist${canonical}`
+  // Scrapers receive the same structured data as the running application.
+  const jsonLd = meta.structuredData
+    ? `<script id="route-structured-data" type="application/ld+json">${JSON.stringify(meta.structuredData).replace(/</g, '\\u003c')}</script>`
+    : ''
+  html = html.replace('</head>', `${jsonLd}\n  </head>`)
+
+  const dir = canonical === '/'  ? 'dist' : `dist${canonical}`
   mkdirSync(dir, { recursive: true })
   writeFileSync(join(dir, 'index.html'), html)
   console.log(`  wrote ${dir}/index.html`)

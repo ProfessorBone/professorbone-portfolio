@@ -1,20 +1,19 @@
 import { useState } from "react";
 import "../nav.css";
+import { followLink } from "../navigation";
 
 export default function Nav({ page, setPage }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const links = ["home", "about", "projects", "research", "education"];
 
   function go(p, e) {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    setPage(p);
-    setMenuOpen(false);
+    followLink(e, setPage, p);
+    if (e.defaultPrevented) setMenuOpen(false);
   }
 
   return (
     <>
-      <nav>
+      <nav className="site-nav" aria-label="Main navigation">
         <a className="nav-radio" href="/contact" aria-label="Let's Talk — contact Professor Bone" onClick={(e) => go("contact", e)}>
           <img src="/cb-radio-header.png" alt="" width="2057" height="765" />
           <svg className="nav-radio-light" viewBox="0 0 2057 765" aria-hidden="true">
@@ -35,10 +34,11 @@ export default function Nav({ page, setPage }) {
             <li key={l}>
               <a
                 className={page === l ? "active" : ""}
+                aria-current={page === l ? "page" : undefined}
                 href={l === "home" ? "/" : `/${l}`}
                 onClick={(e) => go(l, e)}
               >
-                {l.charAt(0).toUpperCase() + l.slice(1)}
+                {l === "projects" ? "Portfolio" : l.charAt(0).toUpperCase() + l.slice(1)}
               </a>
             </li>
           ))}
@@ -51,6 +51,7 @@ export default function Nav({ page, setPage }) {
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
+          onKeyDown={(event) => { if (event.key === "Escape") setMenuOpen(false); }}
         >
           <span />
           <span />
@@ -59,16 +60,17 @@ export default function Nav({ page, setPage }) {
       </nav>
 
       {/* ── Mobile slide-down menu ── */}
-      <div id="mobile-navigation" hidden={!menuOpen} className={`nav-mobile-menu ${menuOpen ? "nav-mobile-menu-open" : ""}`}>
+      <div onKeyDown={(event) => { if (event.key === "Escape") { setMenuOpen(false); document.querySelector(".nav-hamburger")?.focus(); } }} id="mobile-navigation" hidden={!menuOpen} className={`nav-mobile-menu ${menuOpen ? "nav-mobile-menu-open" : ""}`}>
         <ul className="nav-mobile-links">
           {links.map((l) => (
             <li key={l}>
               <a
                 className={page === l ? "active" : ""}
+                aria-current={page === l ? "page" : undefined}
                 href={l === "home" ? "/" : `/${l}`}
                 onClick={(e) => go(l, e)}
               >
-                {l.charAt(0).toUpperCase() + l.slice(1)}
+                {l === "projects" ? "Portfolio" : l.charAt(0).toUpperCase() + l.slice(1)}
               </a>
             </li>
           ))}

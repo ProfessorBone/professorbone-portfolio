@@ -13,14 +13,16 @@ export default function Contact() {
       <Seo {...SEO_ROUTES.contact} />
       <header className="frosted-card frosted-header frosted-row">
         <div>
-          <div className="section-tag">07 — Contact</div>
+          <div className="section-tag">Contact</div>
           <h1 className="section-heading" id="contact-heading">Let’s Talk</h1>
         </div>
         <p className="section-sub">
-          I welcome collaborative research, thoughtful discussion, and serious inquiries
-          about AI systems and governance.
+          I welcome conversations about applied AI, tutoring and professional development,
+          workflow engineering, logistics and supply chain AI, technology adoption,
+          human-agent orchestration, agentic systems, governance and independent research collaboration.
         </p>
       </header>
+      <section className="frosted-card" aria-labelledby="conversation-heading"><h2 id="conversation-heading">Start with a conversation</h2><p>This is my personal professional portfolio. My interests in AI tutoring, applied consulting and human-agent workforce development are taking shape through practical work and ongoing study.</p><p>Share the question or operational challenge you are exploring, and the context that matters to you.</p></section>
       <div className="contact-methods">
         {contacts.map((c) => (
           <a key={c.label} href={c.href} target={c.href.startsWith("mailto") ? "_self" : "_blank"} rel="noopener noreferrer"

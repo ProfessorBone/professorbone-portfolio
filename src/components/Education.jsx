@@ -1,129 +1,45 @@
 import Seo from "./Seo";
 import { SEO_ROUTES } from "../seoData";
 
+const COURSES = [
+  { title: "Advanced Python: From Analytics to AI", provider: "Great Learning", category: "Certificate program", evidence: "Completion documented by the awarded certificate: August 2025.", status: "Completed August 2025", href: "https://www.mygreatlearning.com/certificate/TWETDYEI" },
+  { title: "Generative AI for Business", provider: "Great Learning", category: "Course completion", evidence: "Completion recorded in my professional résumé: July 2024.", status: "Résumé-reported completion", href: "https://www.mygreatlearning.com/certificate/RTIBYCIF" },
+];
+
 export default function Education() {
   return (
     <main className="inner-section frosted-page" aria-labelledby="education-heading">
       <Seo {...SEO_ROUTES.education} />
       <header className="frosted-card frosted-header frosted-row">
-      <div>
-      <div className="section-tag">05 — Education</div>
-      <h1 className="section-heading" id="education-heading">Credentials &amp;<br />Certifications</h1>
-      </div>
-      <p className="section-sub">
-        A non-traditional path built on real systems and serious study.
-        Every credential earned while logging miles across the Northeast.
-      </p>
+        <div><div className="section-tag">Education</div><h1 className="section-heading" id="education-heading">Education &<br />Continued Study</h1></div>
+        <p className="section-sub">A foundation in information technology and networking, followed by continued study in applied and agentic AI.</p>
       </header>
-
-      <div className="edu-section-label">Degrees</div>
-      <div className="edu-grid">
-        <div className="edu-card featured frosted-card frosted-row">
-          <div className="frosted-card-heading">
-            <div className="edu-badge">Bachelor of Science</div>
-            <div className="edu-institution">Daytona State College</div>
-            <div className="edu-program">B.S. — Information Technology</div>
-          </div>
-          <div>
-            <div className="edu-details">
-              <div className="edu-detail">Applied computing systems and IT infrastructure</div>
-              <div className="edu-detail">Foundation for AI engineering and systems architecture</div>
-            </div>
-            <br />
-            <span className="cert-status complete">Conferred</span>
-          </div>
+      <section aria-labelledby="degrees-heading">
+        <h2 className="edu-section-label" id="degrees-heading">Degree studies</h2>
+        <div className="edu-grid">
+          <article className="edu-card featured frosted-card frosted-row">
+            <div className="frosted-card-heading"><div className="edu-badge">Bachelor of Science</div><h3 className="edu-institution">Daytona State College</h3><p className="edu-program">Information Technology</p></div>
+            <div><p>Studies in applied computing and IT infrastructure.</p><span className="cert-status paused">Paused</span></div>
+          </article>
+          <article className="edu-card featured frosted-card frosted-row">
+            <div className="frosted-card-heading"><div className="edu-badge">Associate in Science</div><h3 className="edu-institution">Daytona State College</h3><p className="edu-program">Networking Systems Technology</p></div>
+            <div><p>Network architecture, systems administration and infrastructure.</p><span className="cert-status complete">Completed</span></div>
+          </article>
         </div>
-
-        <div className="edu-card featured frosted-card frosted-row">
-          <div className="frosted-card-heading">
-            <div className="edu-badge">Associate of Science</div>
-            <div className="edu-institution">Daytona State College</div>
-            <div className="edu-program">A.S. — Networking Systems Technology</div>
-          </div>
-          <div>
-            <div className="edu-details">
-              <div className="edu-detail">Network architecture, protocols, and systems administration</div>
-              <div className="edu-detail">Underpins Tailscale mesh and edge node infrastructure work</div>
-            </div>
-            <br />
-            <span className="cert-status complete">Conferred</span>
-          </div>
+      </section>
+      <section aria-labelledby="programs-heading">
+        <h2 className="edu-section-label" id="programs-heading">Professional learning</h2>
+        <div className="edu-grid">
+          <article className="edu-card frosted-card frosted-row">
+            <div className="frosted-card-heading"><div className="edu-badge">Certificate program</div><h3 className="edu-institution">Johns Hopkins University</h3><p className="edu-program">Agentic AI Certificate Program</p></div>
+            <div><p>I completed this program. Professor Bone Lab is an independent research identity; this educational relationship does not imply university sponsorship, endorsement or supervision of that research.</p><span className="cert-status complete">Completed</span></div>
+          </article>
+          {COURSES.map((course) => <article key={course.title} className="edu-card frosted-card frosted-row">
+            <div className="frosted-card-heading"><div className="edu-badge">{course.category}</div><h3 className="edu-institution">{course.provider}</h3><p className="edu-program">{course.title}</p></div>
+            <div><p>{course.evidence}</p><a className="text-link" href={course.href} target="_blank" rel="noopener noreferrer">View {course.title} certificate record <span className="sr-only">(opens in a new tab)</span></a><div><span className="cert-status complete">{course.status}</span></div></div>
+          </article>)}
         </div>
-      </div>
-
-      <div className="edu-section-label">Certifications</div>
-      <div className="edu-grid">
-        <div className="edu-card frosted-card frosted-row">
-          <div className="frosted-card-heading">
-          <div className="edu-badge">Graduate Certificate</div>
-          <div className="edu-institution">Johns Hopkins University</div>
-          <div className="edu-program">Agentic AI Certificate Program</div>
-          </div>
-          <div>
-          <div className="edu-details" style={{marginBottom:"18px"}}>
-            <div className="edu-detail">Agentic AI system design and multi-agent architecture</div>
-            <div className="edu-detail">Original research — Professor Bone Lab</div>
-          </div>
-          <span className="cert-status complete">Completed</span>
-          </div>
-        </div>
-
-        <div className="edu-card frosted-card frosted-row">
-          <div className="frosted-card-heading">
-          <div className="edu-badge">Certification</div>
-          <div className="edu-institution">Anthropic Academy</div>
-          <div className="edu-program">Claude Certified Architect (CCA)</div>
-          </div>
-          <div>
-          <div className="edu-details" style={{marginBottom:"18px"}}>
-            <div className="edu-detail">Claude 101 — Completed</div>
-            <div className="edu-detail">Building with the Claude API — Completed</div>
-            <div className="edu-detail">47 study notes in Obsidian vault</div>
-          </div>
-          <span className="cert-status complete">Completed</span>
-          </div>
-        </div>
-
-        <div className="edu-card frosted-card frosted-row">
-          <div className="frosted-card-heading">
-          <div className="edu-badge">Great Learning</div>
-          <div className="edu-institution">Advanced Python: From Analytics to AI</div>
-          <div className="edu-program">Certificate Program · August 2025</div>
-          </div>
-          <div>
-          <div className="edu-details" style={{marginBottom:"18px"}}>
-            <div className="edu-detail">Python for data analytics, machine learning, and AI pipelines</div>
-            <div className="edu-detail">
-              Verified —{" "}
-              <a href="https://www.mygreatlearning.com/certificate/TWETDYEI" target="_blank" rel="noopener noreferrer" style={{fontFamily:"var(--font-mono)",fontSize:"0.68rem",color:"var(--text-muted)"}}>
-                mygreatlearning.com/certificate/TWETDYEI
-              </a>
-            </div>
-          </div>
-          <span className="cert-status complete">Completed Aug 2025</span>
-          </div>
-        </div>
-
-        <div className="edu-card frosted-card frosted-row">
-          <div className="frosted-card-heading">
-          <div className="edu-badge">⊞ Great Learning × Microsoft</div>
-          <div className="edu-institution">Generative AI For Business</div>
-          <div className="edu-program">MSFT Azure OpenAI Program · July 2024</div>
-          </div>
-          <div>
-          <div className="edu-details" style={{marginBottom:"18px"}}>
-            <div className="edu-detail">Generative AI applications on Azure OpenAI Service</div>
-            <div className="edu-detail">
-              Verified —{" "}
-              <a href="https://www.mygreatlearning.com/certificate/RTIBYCIF" target="_blank" rel="noopener noreferrer" style={{fontFamily:"var(--font-mono)",fontSize:"0.68rem",color:"var(--text-muted)"}}>
-                mygreatlearning.com/certificate/RTIBYCIF
-              </a>
-            </div>
-          </div>
-          <span className="cert-status complete">Completed Jul 2024</span>
-          </div>
-        </div>
-      </div>
+      </section>
     </main>
   );
 }
